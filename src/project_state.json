@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Grocery delivery app for people to order and receive groceries (\"LOCAL BOYS\").",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Flat, modern wordmark logo reading \"LOCAL BOYS\" in a warm green + cream palette (local-boys-logo.dim_512x512.png)\n- Wide hero banner illustration featuring groceries (produce, bread, milk) in a friendly flat style with warm earth tones (local-boys-hero.dim_1600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-mvp-web-app-for-grocery-delivery-named-local-boys-that-lets-users-browse-groceries-add-items-to-a-cart-and-place-a-delivery-order",
+      "title": "Create a responsive MVP web app for grocery delivery named \"LOCAL BOYS\" that lets users browse groceries, add items to a cart, and place a delivery order.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-frontend-shopping-flow-with-these-screens-catalog-browse-filter-product-details-optional-cart-checkout-delivery-details-and-orders-order-history",
+      "title": "Add a frontend shopping flow with these screens: Catalog (browse/filter), Product details (optional), Cart, Checkout (delivery details), and Orders (order history).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-internet-identity-sign-in-so-orders-are-associated-with-a-user-principal-allow-browsing-the-catalog-without-signing-in",
+      "title": "Integrate Internet Identity sign-in so orders are associated with a user principal; allow browsing the catalog without signing in.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-product-discovery-ui-search-by-name-and-filter-by-category-on-the-catalog-screen",
+      "title": "Add basic product discovery UI: search by name and filter by category on the Catalog screen.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-for-the-app-ui-colors-typography-spacing-component-styling-and-use-it-consistently-across-all-screens-avoid-blue-purple",
+      "title": "Define and apply a coherent visual theme for the app UI (colors, typography, spacing, component styling) and use it consistently across all screens (avoid blue/purple).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-assets-logo-simple-hero-banner-into-the-frontend-and-display-them-in-the-ui-store-assets-in-frontend-public-assets-generated",
+      "title": "Add generated static brand assets (logo + simple hero banner) into the frontend and display them in the UI (store assets in frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a grocery delivery app for users to order groceries for delivery.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement a grocery catalog data model in the Motoko backend and expose query methods to list items and fetch item details.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement order creation and order history in the Motoko backend, with each order containing line items, totals, delivery address, and timestamps.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "LOCAL BOYS",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

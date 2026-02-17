@@ -1,0 +1,97 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T11:23:34.950Z",
+  "summary": "Diff adds a Motoko backend actor with item catalog + ordering APIs and a React frontend with routing (Catalog/Cart/Checkout/Orders), cart state, React Query data hooks, and Internet Identity auth. Several backend data-model/AC mismatches remain (order fields, user scoping), and the required generated image assets are not evidenced in the diff summary. A few extra/unrequested features (admin addItem, caffeine.ai footer link) were also introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Each grocery item includes at least: id, name, description, price, category, and optional image URL/path.",
+      "reason": "Backend Item type makes imageUrl a required Text (not optional), and the price field is named priceCents (not clearly matching the required 'price' field).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Each order contains line items with productId, name, unitPrice, quantity; includes subtotal/total, delivery address fields, and createdAt timestamp; and orders are listed for the calling user (based on caller principal).",
+      "reason": "Backend order model stores only itemId/quantity/priceCents (computed as item.priceCents * quantity), omitting item name and unit price; it stores deliveryAddress as a single Text string rather than address fields; no subtotal is present; and getUserOrders takes a userId Text parameter rather than scoping to caller principal.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useOrders.ts",
+        "frontend/src/pages/CheckoutPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Attempting to place an order prompts the user to sign in (Internet Identity) before submission.",
+      "reason": "Checkout page shows an AuthGateDialog if unauthenticated, but the backend does not enforce caller-based user association beyond storing caller.toText(); the API also allows querying orders by arbitrary userId (see REQ-3 mismatch), weakening the intended principal association model.",
+      "evidence": [
+        "frontend/src/pages/CheckoutPage.tsx",
+        "backend/main.mo",
+        "frontend/src/hooks/useOrders.ts"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generated images are committed under frontend/public/assets/generated (logo + hero banner).",
+      "reason": "UI references the expected image paths, but the diff summary does not show the actual image files being added/committed under frontend/public/assets/generated (files may be among omitted additions, but there is no explicit evidence here).",
+      "evidence": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/CatalogPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend admin-style method to add items (addItem) and additional order lookup method (getOrder).",
+      "reason": "BuildRequest only asks for catalog query methods (list items, fetch item details) and order creation/history; it does not request an item creation/admin API or fetching arbitrary orders by id.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer includes a promotional 'Built with caffeine.ai' link and heart icon.",
+      "reason": "Not requested in requirements and adds external branding/linking not mentioned in BuildRequest.",
+      "evidence": [
+        "frontend/src/components/AppFooter.tsx"
+      ]
+    },
+    {
+      "description": "Dark-mode theming support via next-themes ThemeProvider.",
+      "reason": "REQ-7 asks for a coherent theme (and to avoid blue/purple), but does not request dark-mode/theme switching support.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppFooter.tsx",
+    "frontend/src/components/AppHeader.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/AuthGateDialog.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCatalog.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useOrders.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CatalogPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/OrdersPage.tsx",
+    "frontend/src/store/CartProvider.tsx",
+    "frontend/src/store/cart.ts",
+    "frontend/src/utils/catalogFiltering.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

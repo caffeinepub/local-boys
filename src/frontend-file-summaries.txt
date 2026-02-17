@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with warm earth-tone OKLCH color system (greens, creams, sage) for light and dark modes, avoiding blue/purple.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom design tokens matching the warm earth-tone palette.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, cart provider, theme provider, and toast notifications.",
+  "frontend/src/components/AppLayout.tsx": "Layout wrapper component that renders header, main content outlet, and footer consistently across all pages.",
+  "frontend/src/components/AppHeader.tsx": "Responsive header with logo, navigation links, cart badge with item count, and Internet Identity sign-in/out controls.",
+  "frontend/src/components/AppFooter.tsx": "Footer component with copyright, attribution to caffeine.ai with UTM tracking, and heart icon.",
+  "frontend/src/components/AuthGateDialog.tsx": "Reusable dialog component that prompts users to sign in when attempting authenticated actions.",
+  "frontend/src/pages/CatalogPage.tsx": "Main shopping page with hero banner, search/filter controls, and responsive product grid with add-to-cart functionality.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying line items with quantity controls, remove actions, and order summary with checkout CTA.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page with delivery information form, order summary, authentication gate, and order placement with success state.",
+  "frontend/src/pages/OrdersPage.tsx": "Order history page showing user's past orders with details, requiring authentication with sign-in prompt for anonymous users.",
+  "frontend/src/hooks/useCatalog.ts": "React Query hooks for fetching grocery catalog and individual items from the backend.",
+  "frontend/src/hooks/useOrders.ts": "React Query hooks and mutations for placing orders and fetching user order history.",
+  "frontend/src/store/cart.ts": "Pure utility functions for cart operations including localStorage persistence, calculations, and item management.",
+  "frontend/src/store/CartProvider.tsx": "React context provider for cart state management with hooks for adding, updating, removing items and calculating totals.",
+  "frontend/src/utils/catalogFiltering.ts": "Pure utility functions for filtering catalog items by search query and category, plus extracting unique categories."
+}

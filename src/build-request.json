@@ -1,0 +1,173 @@
+{
+  "kind": "build_request",
+  "title": "LOCAL BOYS — Grocery Delivery App MVP",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive MVP web app for grocery delivery named \"LOCAL BOYS\" that lets users browse groceries, add items to a cart, and place a delivery order.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can view a list of grocery items with name, price, and image/placeholder.",
+        "Users can add/remove items and change quantities in a cart.",
+        "Users can submit an order that includes delivery details and cart contents.",
+        "The submitted order is persisted in the Motoko backend and can be retrieved later."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a grocery catalog data model in the Motoko backend and expose query methods to list items and fetch item details.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides a query method to return the full grocery catalog.",
+        "Each grocery item includes at least: id, name, description, price, category, and optional image URL/path.",
+        "Frontend can load and render the catalog using React Query."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement order creation and order history in the Motoko backend, with each order containing line items, totals, delivery address, and timestamps.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides an update method to create an order.",
+        "Order includes: orderId, items (productId, name, unitPrice, quantity), subtotal/total, delivery address fields, and createdAt timestamp.",
+        "Backend provides a query method to list orders for the calling user (based on caller principal)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a frontend shopping flow with these screens: Catalog (browse/filter), Product details (optional), Cart, Checkout (delivery details), and Orders (order history).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation between Catalog, Cart, Checkout, and Orders is available from a consistent header.",
+        "Cart shows line-item totals and overall total.",
+        "Checkout form validates required delivery fields before submission.",
+        "After placing an order, user sees a success state and the new order appears in Orders."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Integrate Internet Identity sign-in so orders are associated with a user principal; allow browsing the catalog without signing in.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users can browse the catalog and manage a local cart.",
+        "Attempting to place an order prompts the user to sign in (Internet Identity) before submission.",
+        "After sign-in, Orders screen shows the signed-in user’s order history."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add basic product discovery UI: search by name and filter by category on the Catalog screen.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Catalog has a text search input that filters visible items by name.",
+        "Catalog has a category filter (e.g., produce, dairy, bakery, pantry, beverages) derived from catalog data.",
+        "Filters update the displayed list without a full page reload."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Define and apply a coherent visual theme for the app UI (colors, typography, spacing, component styling) and use it consistently across all screens (avoid blue/purple).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-3"
+        ],
+        "quotes": [
+          "LOCAL BOYS",
+          "This app for peoples for delivery all groceries"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a consistent, distinctive theme (e.g., warm greens/earth tones) across header, buttons, cards, and forms.",
+        "Theme is applied consistently on Catalog, Cart, Checkout, and Orders pages.",
+        "UI is mobile-friendly and readable on small screens."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add generated static brand assets (logo + simple hero banner) into the frontend and display them in the UI (store assets in frontend/public/assets/generated).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "LOCAL BOYS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are committed under frontend/public/assets/generated.",
+        "Header displays the LOCAL BOYS logo.",
+        "Catalog (or landing/top area) displays the hero banner image."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no multi-canister or multi-service backend).",
+    "Do not modify files under frontend/src/components/ui or any paths listed as immutable in SYSTEM_CONTEXT; compose those components instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Implementing courier/driver real-time tracking or live dispatch.",
+    "Payments processing and integrations (e.g., Stripe) for this MVP.",
+    "External database or third-party auth providers beyond Internet Identity.",
+    "Restaurant/food ordering features unrelated to groceries."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Flat, modern wordmark logo reading \"LOCAL BOYS\" in a warm green + cream palette (local-boys-logo.dim_512x512.png)",
+      "Wide hero banner illustration featuring groceries (produce, bread, milk) in a friendly flat style with warm earth tones (local-boys-hero.dim_1600x600.png)"
+    ],
+    "edits": []
+  }
+}

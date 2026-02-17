@@ -1,0 +1,133 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-mvp-web-app-for-grocery-delivery-named-local-boys-that-lets-users-browse-groceries-add-items-to-a-cart-and-place-a-delivery-order",
+      "featureTitle": "Create a responsive MVP web app for grocery delivery named \"LOCAL BOYS\" that lets users browse groceries, add items to a cart, and place a delivery order.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useCatalog.ts",
+        "frontend/src/hooks/useOrders.ts",
+        "frontend/src/store/CartProvider.tsx",
+        "frontend/src/store/cart.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-frontend-shopping-flow-with-these-screens-catalog-browse-filter-product-details-optional-cart-checkout-delivery-details-and-orders-order-history",
+      "featureTitle": "Add a frontend shopping flow with these screens: Catalog (browse/filter), Product details (optional), Cart, Checkout (delivery details), and Orders (order history).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-internet-identity-sign-in-so-orders-are-associated-with-a-user-principal-allow-browsing-the-catalog-without-signing-in",
+      "featureTitle": "Integrate Internet Identity sign-in so orders are associated with a user principal; allow browsing the catalog without signing in.",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/components/AuthGateDialog.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-product-discovery-ui-search-by-name-and-filter-by-category-on-the-catalog-screen",
+      "featureTitle": "Add basic product discovery UI: search by name and filter by category on the Catalog screen.",
+      "files": [
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/utils/catalogFiltering.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-for-the-app-ui-colors-typography-spacing-component-styling-and-use-it-consistently-across-all-screens-avoid-blue-purple",
+      "featureTitle": "Define and apply a coherent visual theme for the app UI (colors, typography, spacing, component styling) and use it consistently across all screens (avoid blue/purple).",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-brand-assets-logo-simple-hero-banner-into-the-frontend-and-display-them-in-the-ui-store-assets-in-frontend-public-assets-generated",
+      "featureTitle": "Add generated static brand assets (logo + simple hero banner) into the frontend and display them in the UI (store assets in frontend/public/assets/generated).",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/CatalogPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
